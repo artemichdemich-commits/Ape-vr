@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Контролер</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d0b0a;color:#e8ded0;font:17px system-ui;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box}
+  [hidden]{display:none!important}
+  input,button{font:inherit;color:inherit;background:#241d19;border:2px solid #5a4a3d;border-radius:14px;padding:14px 18px}
+  input{width:8em;text-align:center;text-transform:uppercase;font-size:30px;letter-spacing:6px}
+  button{min-width:11em}
+  button.on{background:#7a3b22}
+  .big{font-size:52px;width:150px;height:150px;min-width:0;border-radius:50%}
+  #bar{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;text-align:center;font-size:13px;opacity:.6;padding:6px;z-index:2}
+  #game{background:#000;color:#554}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<section id="join">
+  <button id="ready">📡 Стати джойстиком</button>
+  <div id="wait"></div>
+  <small>Або вручну за кодом:</small>
+  <input id="code" maxlength="4" placeholder="КОД" autocomplete="off">
+  <button data-role="left">✋ ЛІВА рука</button>
+  <button data-role="right">ПРАВА рука 🤚</button>
+  <div id="err"></div>
+</section>
+<section id="menu" hidden>
+  <div id="note"></div>
+  <div><button data-btn="prev">▲</button></div>
+  <button data-btn="confirm">Вибрати</button>
+  <button data-btn="buy">Купити</button>
+  <div><button data-btn="next">▼</button></div>
+  <button data-btn="calibrate">Калібрувати руки</button>
+  <small>Свайп вгору/вниз також гортає меню</small>
+</section>
+<section id="lobby" hidden>
+  <button class="big" data-btn="x" id="xbtn">X</button>
+  <div id="xhint">X = Play</div>
+  <button data-btn="calibrate">Калібрувати центр/руки</button>
+  <button data-btn="menu">Назад у меню</button>
+</section>
+<section id="game" hidden>
+  <div>У грі кнопок немає</div>
+  <small>Тримай 1 палець 1,5 с: калібрування<br>Тримай 2 пальці 2 с: меню</small>
+</section>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js"}}</script>
+<script type="module" src="/js/controller.js"></script>
+</body>
+</html>

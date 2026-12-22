@@ -1,0 +1,9 @@
+{
+  "name": "lethal-ape-vr-beta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "three": "0.188.0", "three-mesh-bvh": "0.10.1", "ws": "^8.23.4" }
+}
